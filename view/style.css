@@ -1,0 +1,31 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+form {
+    margin-bottom: 20px;
+}
+
+.book {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.book img {
+    width: 100px;
+    height: auto;
+    margin-right: 15px;
+}
+
+.book-info {
+    max-width: 600px;
+}
+
+.book a {
+    color: blue;
+    text-decoration: none;
+}

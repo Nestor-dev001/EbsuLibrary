@@ -1,0 +1,31 @@
+<?php
+session_start();
+include "../config/config.php"; 
+
+if (isset($_POST['submit'])) {
+    $email = trim($_POST['email']);
+    $password = trim($_POST['password']);
+
+    if ($email == "" || $password == "") {
+        echo "inputs are empty.";
+    } else {
+        $query = $dbconnection->prepare("SELECT * FROM superadmins WHERE email = :email LIMIT 1");
+        $query->execute([":email" => $email]);
+        $user = $query->fetch(PDO::FETCH_ASSOC);
+
+        if ($user && password_verify($password, $user['pass'])) {
+            $_SESSION['admin_id'] = $user['id'];
+            $_SESSION['username'] = $user['username'];
+            $_SESSION['email'] = $user['email'];
+            $_SESSION['profile_image'] = $user['profile_image'];
+
+            echo "Login successful";
+
+            header("Location: ../view/superAdmin/admindashboard.php");
+            exit;
+        } else {
+            echo "Invalid email or password.";
+        }
+    }
+}
+?>
