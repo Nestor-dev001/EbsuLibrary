@@ -1,0 +1,9 @@
+.env
+
+uploads/
+includes/uploads/
+view/uploads/
+
+*.log
+Thumbs.db
+.DS_Store
